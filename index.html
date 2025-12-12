@@ -3,41 +3,102 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ML Final Project | Interactive Demos</title>
+    <title>North Pole ML Pipeline</title>
     <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
 </head>
 <body>
-    <div class="container">
-        <h1>ML Demo: Gini Impurity, Sigmoid & Regression Tree</h1>
-        <section class="demo-block" id="gini-demo">
-            <h2>1. Gini Impurity (Animated Bars)</h2>
-            <div id="gini-bars"></div>
-            <div class="gini-controls">
-                <label>Class 1 Proportion: <input type="range" id="gini-slider" min="0" max="1" value="0.5" step="0.01"></label>
-                <span id="gini-value">0.50</span>
-                <span>Gini: <span id="gini-impurity">0.50</span></span>
+    <div class="snow-container"></div>
+    
+    <header>
+        <h1>🎄 Santa's ML Pipeline 🎄</h1>
+        <p>Machine Learning: From Data Cleaning to Final Verdict</p>
+    </header>
+
+    <main class="container">
+        
+        <section class="card" id="gini-section">
+            <div class="card-header">
+                <h2>Step 1: The Sack Inspector (Gini)</h2>
+                <p>Task: Clean the batch! Get <strong>Impurity below 0.20</strong> to proceed.</p>
+            </div>
+            <div class="demo-content">
+                <div class="visualizer" id="gini-visualizer"></div>
+                <div class="controls">
+                    <label>Mix of Coal vs. Presents</label>
+                    <input type="range" id="gini-slider" min="0" max="1" step="0.05" value="0.5">
+                    <div class="stats">
+                        <div class="stat-box">
+                            <span class="label">Impurity</span>
+                            <span class="value" id="gini-score">0.50</span>
+                        </div>
+                        <button id="btn-approve-batch" class="action-btn gray">🔒 Batch Too Mixed</button>
+                    </div>
+                </div>
             </div>
         </section>
 
-        <section class="demo-block" id="sigmoid-demo">
-            <h2>2. Sigmoid Function (Interactive)</h2>
-            <canvas id="sigmoid-canvas" width="500" height="250"></canvas>
-            <div class="sigmoid-controls">
-                <label>Move cursor/drag vertical line: <input type="range" id="sigmoid-slider" min="-6" max="6" value="0" step="0.01"></label>
-                <span>x = <span id="sigmoid-x">0.00</span></span>
-                <span>&sigma;(x) = <span id="sigmoid-y">0.50</span></span>
+        <section class="card locked" id="sigmoid-section">
+            <div class="overlay">🔒 Complete Step 1 First</div>
+            <div class="card-header">
+                <h2>Step 2: The Nice-o-Meter (Sigmoid)</h2>
+                <p>Task: Determine the "Nice Score". This decides your fate in Step 4.</p>
+            </div>
+            <div class="demo-content split-view">
+                <canvas id="sigmoid-canvas" width="500" height="250"></canvas>
+                <div class="controls vertical">
+                    <label>Cookies Eaten (Input Feature):</label>
+                    <input type="range" id="sigmoid-slider" min="-6" max="6" step="0.1" value="0">
+                    <div class="result-box">
+                        <span>Probability of Present:</span>
+                        <span id="prob-value" class="highlight">50%</span>
+                    </div>
+                    <button id="btn-set-score" class="action-btn">Confirm Nice Score ▼</button>
+                </div>
             </div>
         </section>
 
-        <section class="demo-block" id="regression-demo">
-            <h2>3. Regression Tree (Animated Splitting)</h2>
-            <canvas id="regression-canvas" width="600" height="350"></canvas>
-            <div class="regression-controls">
-                <button id="split-btn">Animate Split</button>
-                <span id="split-desc">Press "Animate Split" to see how the tree splits the data.</span>
+        <section class="card locked" id="tree-section">
+            <div class="overlay">🔒 Complete Step 2 First</div>
+            <div class="card-header">
+                <h2>Step 3: The Gift Tree (Decision Tree)</h2>
+                <p>Task: Watch the ML model sort gifts through the tree branches.</p>
+            </div>
+            <div class="demo-content">
+                <div class="tree-controls">
+                    <div class="btn-group">
+                        <button id="generate-gift-btn" class="action-btn">🎁 Drop Processed Gift</button>
+                        <button id="btn-check-list" class="action-btn gold" disabled>📜 Check My List Status</button>
+                    </div>
+                    <div class="gift-info">
+                        Stats: <span id="current-gift-stats">Waiting for data...</span>
+                    </div>
+                </div>
+                <div class="tree-container">
+                    <canvas id="tree-canvas" width="600" height="450"></canvas>
+                </div>
+                <div class="bins">
+                    <div class="bin" id="bin-coal">🪨 Coal <span id="count-coal">0</span></div>
+                    <div class="bin" id="bin-toys">🧸 Toys <span id="count-toys">0</span></div>
+                    <div class="bin" id="bin-tech">📱 Tech <span id="count-tech">0</span></div>
+                </div>
             </div>
         </section>
-    </div>
-    <script src="main.js"></script>
+
+        <section class="card locked" id="verdict-section">
+            <div class="overlay">🔒 Drop at least 1 gift first</div>
+            <div class="card-header">
+                <h2>Step 4: The Final Verdict</h2>
+            </div>
+            <div class="verdict-content">
+                <div id="verdict-icon">❓</div>
+                <h3 id="verdict-title">Computing...</h3>
+                <p id="verdict-text">Based on your Sigmoid Probability choices and Gini efficiency...</p>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
 </body>
 </html>
