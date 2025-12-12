@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ML Final Project | Interactive Demos</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>ML Demo: Gini Impurity, Sigmoid & Regression Tree</h1>
+        <section class="demo-block" id="gini-demo">
+            <h2>1. Gini Impurity (Animated Bars)</h2>
+            <div id="gini-bars"></div>
+            <div class="gini-controls">
+                <label>Class 1 Proportion: <input type="range" id="gini-slider" min="0" max="1" value="0.5" step="0.01"></label>
+                <span id="gini-value">0.50</span>
+                <span>Gini: <span id="gini-impurity">0.50</span></span>
+            </div>
+        </section>
+
+        <section class="demo-block" id="sigmoid-demo">
+            <h2>2. Sigmoid Function (Interactive)</h2>
+            <canvas id="sigmoid-canvas" width="500" height="250"></canvas>
+            <div class="sigmoid-controls">
+                <label>Move cursor/drag vertical line: <input type="range" id="sigmoid-slider" min="-6" max="6" value="0" step="0.01"></label>
+                <span>x = <span id="sigmoid-x">0.00</span></span>
+                <span>&sigma;(x) = <span id="sigmoid-y">0.50</span></span>
+            </div>
+        </section>
+
+        <section class="demo-block" id="regression-demo">
+            <h2>3. Regression Tree (Animated Splitting)</h2>
+            <canvas id="regression-canvas" width="600" height="350"></canvas>
+            <div class="regression-controls">
+                <button id="split-btn">Animate Split</button>
+                <span id="split-desc">Press "Animate Split" to see how the tree splits the data.</span>
+            </div>
+        </section>
+    </div>
+    <script src="main.js"></script>
+</body>
+</html>
